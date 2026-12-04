@@ -22,6 +22,7 @@ import { Sensor } from './sensor';
 import { RemoteSensorServer } from './remote-server';
 import { genHexString } from './lib/utils';
 import { i18n } from './lib/i18n';
+import { registerUsedResource } from './lib/used-resources';
 
 /**
  * The ds18b20 adapter.
@@ -205,6 +206,7 @@ class Ds18b20Adapter extends Adapter {
 
       this.remoteSensorServer.on('listening', () => {
         this.log.info(`Remote sensor server is listening on port ${this.config.remotePort}`);
+        void registerUsedResource(this, 'tcpPort', { port: this.config.remotePort });
         this.updateInfoConnection();
       });
 

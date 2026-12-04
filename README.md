@@ -34,6 +34,10 @@ Dies ist ein ioBroker-Adapter zur Integration von DS18B20 1-Wire Temperatursenso
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+* (@GermanBluefox) The port of the remote sensor server is reported to js-controller 8, which warns when a port is used twice
+
 ### 3.1.1 (2025-10-25)
 
 * (crycode-de) Updated Sentry DSN

@@ -41,6 +41,7 @@ var import_sensor = require("./sensor");
 var import_remote_server = require("./remote-server");
 var import_utils = require("./lib/utils");
 var import_i18n = require("./lib/i18n");
+var import_used_resources = require("./lib/used-resources");
 class Ds18b20Adapter extends import_adapter_core.Adapter {
   /**
    * Constructor to create a new instance of the adapter.
@@ -175,6 +176,7 @@ class Ds18b20Adapter extends import_adapter_core.Adapter {
       this.remoteSensorServer = new import_remote_server.RemoteSensorServer(this.config.remotePort, this.config.remoteKey, this);
       this.remoteSensorServer.on("listening", () => {
         this.log.info(`Remote sensor server is listening on port ${this.config.remotePort}`);
+        void (0, import_used_resources.registerUsedResource)(this, "tcpPort", { port: this.config.remotePort });
         this.updateInfoConnection();
       });
       this.remoteSensorServer.on("error", (err) => {

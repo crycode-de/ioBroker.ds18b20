@@ -145,6 +145,7 @@
     "readme": "https://github.com/crycode-de/ioBroker.ds18b20/blob/master/README.md",
     "loglevel": "info",
     "mode": "daemon",
+    "declareUsedResources": true,
     "type": "hardware",
     "connectionType": "local",
     "dataSource": "poll",
